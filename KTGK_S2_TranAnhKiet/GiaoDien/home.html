@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h1>Danh sách khóa học</h1>
+
+<form action="/search">
+    <input type="text" name="keyword">
+    <button>Tìm</button>
+</form>
+
+<div th:each="c : ${courses.content}">
+    <h3 th:text="${c.name}"></h3>
+    <p th:text="${c.credits}"></p>
+    <p th:text="${c.lecturer}"></p>
+    <img th:src="${c.image}" width="100"/>
+
+    <form th:action="@{/enroll/{id}(id=${c.id})}" method="post">
+        <button>Enroll</button>
+    </form>
+</div>
+
+<a th:href="@{/home(page=${courses.number - 1})}">Prev</a>
+<a th:href="@{/home(page=${courses.number + 1})}">Next</a>
+
+</body>
+</html>
